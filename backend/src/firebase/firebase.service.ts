@@ -1,25 +1,32 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import * as admin from 'firebase-admin';
 import { getMessaging } from 'firebase-admin/messaging';
-import { join } from 'path';
+// import { join } from 'path'; // Không cần thiết khi dùng chuỗi JSON
 
 @Injectable()
 export class FirebaseService implements OnModuleInit {
     onModuleInit() {
-        // Đường dẫn file .json từ biến môi trường
-        const filePath = process.env.FIREBASE_ACCOUNT_KEY;
-
-        if (!filePath) {
-            throw new Error('❌ FIREBASE_ACCOUNT_KEY not found in .env');
+        // 1. Lấy chuỗi JSON Service Account từ biến môi trường
+        const serviceAccountKeyJson = process.env.FIREBASE_CREDENTIALS_JSON;
+        
+        if (!serviceAccountKeyJson) {
+            // Kiểm tra và bắt lỗi nếu biến chưa được thiết lập trên Render
+            throw new Error('❌ FIREBASE_CREDENTIALS_JSON environment variable not found.');
         }
 
-        // ✅ Lấy đường dẫn tuyệt đối để tránh lỗi khi chạy ở các môi trường khác nhau
-        const absolutePath = join(process.cwd(), filePath);
-        const serviceAccount = require(absolutePath);
+        // 2. Chuyển chuỗi JSON sang đối tượng JavaScript
+        let serviceAccount: admin.ServiceAccount;
+        try {
+            serviceAccount = JSON.parse(serviceAccountKeyJson);
+        } catch (error) {
+            console.error('❌ Error parsing FIREBASE_CREDENTIALS_JSON:', error);
+            throw new Error('Invalid JSON format in FIREBASE_CREDENTIALS_JSON environment variable.');
+        }
 
         // Khởi tạo Firebase app nếu chưa có
         if (!admin.apps.length) {
             admin.initializeApp({
+                // Truyền vào đối tượng ServiceAccount đã được parse
                 credential: admin.credential.cert(serviceAccount),
             });
             console.log('✅ Firebase Admin initialized');
