@@ -11,27 +11,31 @@ export const homeStyles = StyleSheet.create({
   },
   header: {
     paddingHorizontal: 20,
-    paddingTop: 50,
+    paddingTop: 0,
     paddingBottom: 20,
+    marginTop: 30,
   },
   topBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 20,
+    width: '100%',
   },
   homeTitle: {
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: 'bold',
     color: COLORS.darkGrey,
   },
   headerActions: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexShrink: 0, // Không cho phép co lại
   },
   notificationButton: {
-    marginRight: 15,
+    marginRight: 12,
     position: 'relative',
+    padding: 4, // Thêm padding để dễ nhấn
   },
   notificationBadge: {
     position: 'absolute',
@@ -45,12 +49,24 @@ export const homeStyles = StyleSheet.create({
   userProfile: {
     flexDirection: 'row',
     alignItems: 'center',
+    flex: 1,
+    flexShrink: 1, // Cho phép co lại nếu cần
+    minWidth: 0, // Cho phép text truncate
   },
   profileImage: {
     width: 50,
     height: 50,
     borderRadius: 25,
     marginRight: 15,
+  },
+  profileImageContainer: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: COLORS.lightBlue, // Light blue background
+    marginRight: 15,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   userInfo: {
     flex: 1,
@@ -59,6 +75,7 @@ export const homeStyles = StyleSheet.create({
     fontSize: 14,
     color: COLORS.darkGrey,
     marginBottom: 2,
+    fontWeight: 'bold',
   },
   userName: {
     fontSize: 20,
@@ -88,7 +105,7 @@ export const homeStyles = StyleSheet.create({
   taskCardTitle: {
     color: COLORS.white,
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 'bold',
     marginBottom: 10,
   },
   viewTaskButton: {
@@ -101,7 +118,7 @@ export const homeStyles = StyleSheet.create({
   viewTaskButtonText: {
     color: COLORS.purple,
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: 'bold',
   },
   progressCircle: {
     width: 60,
@@ -129,14 +146,14 @@ export const homeStyles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: 'bold',
     color: COLORS.darkGrey,
     marginRight: 8,
   },
   sectionCount: {
     fontSize: 14,
     color: COLORS.purple,
-    fontWeight: '600',
+    fontWeight: 'bold',
   },
   notificationCard: {
     backgroundColor: COLORS.lightBlue,
@@ -148,6 +165,7 @@ export const homeStyles = StyleSheet.create({
     color: COLORS.darkGrey,
     fontSize: 14,
     marginBottom: 8,
+    fontWeight: 'bold',
   },
   progressBar: {
     height: 4,
@@ -185,7 +203,7 @@ export const homeStyles = StyleSheet.create({
     color: COLORS.darkGrey,
     marginTop: 8,
     textAlign: 'center',
-    fontWeight: '500',
+    fontWeight: 'bold',
   },
   bottomNavigation: {
     backgroundColor: COLORS.backgroundLight,
